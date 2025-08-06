@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC-CRED Simulador</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-logo"></div>
+    <div class="container">
+        <div class="simulador-box">
+            <h1 class="title">Simulador CC-CRED</h1>
+            <div class="input-group">
+                <label for="valor" class="label-orange">Valor</label>
+                <input type="number" id="valor" placeholder="R$ 0,00" class="input-orange">
+            </div>
+            <div class="input-group">
+                <label for="parcelas" class="label-orange">Parcelas</label>
+                <input type="number" id="parcelas" placeholder="1x a 18x" min="1" max="18" class="input-orange">
+            </div>
+            <button id="calcularBtn" class="button-orange">Simular</button>
+        </div>
+
+        <div class="resultados-box">
+            <div class="resultado-header">
+                <h2>TOTAL A PASSAR</h2>
+                <span id="totalPassar" class="total-valor">R$ 0,00</span>
+            </div>
+            <div class="resultado-content">
+                <div class="linha-divisoria"></div>
+                <div class="parcela-info">
+                    <span class="parcela-label">Parcela</span>
+                    <span id="parcelaValor" class="parcela-valor">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-header">
+            <h2>Área Administrativa</h2>
+            <button id="closeAdmin" class="button-close">X</button>
+        </div>
+        <div class="admin-content">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

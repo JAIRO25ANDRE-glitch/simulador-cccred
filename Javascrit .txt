@@ -1,0 +1,85 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const valorInput = document.getElementById('valor');
+    const parcelasInput = document.getElementById('parcelas');
+    const calcularBtn = document.getElementById('calcularBtn');
+    const totalPassarSpan = document.getElementById('totalPassar');
+    const parcelaValorSpan = document.getElementById('parcelaValor');
+    const adminPanel = document.getElementById('adminPanel');
+    const closeAdminBtn = document.getElementById('closeAdmin');
+    const adminContent = adminPanel.querySelector('.admin-content');
+    
+    const adminPassword = '88120577';
+    
+    let jurosPorParcela = {
+        '2': 4.0, '3': 4.0, '4': 4.0, '5': 4.0, '6': 4.0,
+        '7': 4.0, '8': 4.0, '9': 4.0, '10': 4.0, '11': 4.0,
+        '12': 14.0, '13': 4.0, '14': 4.0, '15': 4.0, '16': 4.0,
+        '17': 4.0, '18': 4.0
+    };
+
+    function formatarMoeda(valor) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+    }
+    
+    function calcularParcelamento() {
+        const valor = parseFloat(valorInput.value);
+        const parcelas = parseInt(parcelasInput.value);
+        
+        if (isNaN(valor) || isNaN(parcelas) || valor <= 0 || parcelas < 1 || parcelas > 18) {
+            totalPassarSpan.textContent = 'R$ 0,00';
+            parcelaValorSpan.textContent = 'R$ 0,00';
+            return;
+        }
+
+        const juros = jurosPorParcela[parcelas] || 4.0;
+        const totalComJuros = valor * (1 + (juros / 100));
+        const valorDaParcela = totalComJuros / parcelas;
+        
+        totalPassarSpan.textContent = formatarMoeda(totalComJuros);
+        parcelaValorSpan.textContent = formatarMoeda(valorDaParcela);
+    }
+    
+    calcularBtn.addEventListener('click', calcularParcelamento);
+    valorInput.addEventListener('input', calcularParcelamento);
+    parcelasInput.addEventListener('input', calcularParcelamento);
+    
+    document.body.addEventListener('dblclick', (e) => {
+        if (!e.target.closest('.admin-panel')) {
+            const senha = prompt("Digite a senha para acessar a área administrativa:");
+            if (senha === adminPassword) {
+                renderizarAdminPanel();
+                adminPanel.classList.remove('hidden');
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+    });
+    
+    closeAdminBtn.addEventListener('click', () => {
+        adminPanel.classList.add('hidden');
+    });
+
+    function renderizarAdminPanel() {
+        adminContent.innerHTML = '<h3>Editar Juros</h3><table><thead><tr><th>Parcelas</th><th>Juros (%)</th></tr></thead><tbody></tbody></table>';
+        const tabelaCorpo = adminContent.querySelector('tbody');
+        for (let i = 2; i <= 18; i++) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${i}x</td>
+                <td><input type="number" data-parcela="${i}" value="${jurosPorParcela[i]}" step="0.01"></td>
+            `;
+            tabelaCorpo.appendChild(tr);
+        }
+
+        adminContent.addEventListener('change', (e) => {
+            if (e.target.tagName === 'INPUT' && e.target.dataset.parcela) {
+                const parcela = e.target.dataset.parcela;
+                const novoJuros = parseFloat(e.target.value);
+                if (!isNaN(novoJuros)) {
+                    jurosPorParcela[parcela] = novoJuros;
+                    alert(`Juros para ${parcela}x atualizado para ${novoJuros}%`);
+                }
+            }
+        });
+    }
+});

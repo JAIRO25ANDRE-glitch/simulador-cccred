@@ -1,0 +1,207 @@
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2e2e2e;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background-image: url('https://via.placeholder.com/600x200.png?text=Logo+CC-CRED'); /* Substitua por sua URL de logo */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    z-index: 1;
+    max-width: 1200px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.simulador-box, .resultados-box {
+    background-color: #444;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 450px;
+}
+
+.title {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.label-orange {
+    display: block;
+    color: #ff5722;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input-orange {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff5722;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.input-orange::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.button-orange {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff5722;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-orange:hover {
+    background-color: #e64a19;
+}
+
+.resultados-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 30px;
+}
+
+.resultado-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.resultado-header h2 {
+    color: #fff;
+    font-size: 20px;
+    margin: 0;
+}
+
+.total-valor {
+    display: block;
+    font-size: 40px;
+    font-weight: 700;
+    color: #007bff; /* Cor azul para destaque */
+}
+
+.linha-divisoria {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+.parcela-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.parcela-label {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.parcela-valor {
+    font-size: 30px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.admin-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #333;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 600px;
+    z-index: 100;
+    display: none;
+}
+
+.admin-panel.hidden {
+    display: none;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.button-close {
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.admin-content table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+.admin-content th, .admin-content td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: center;
+}
+
+.admin-content input[type="number"] {
+    width: 80px;
+    padding: 5px;
+    background-color: #555;
+    border: 1px solid #777;
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .simulador-box, .resultados-box {
+        width: 100%;
+    }
+}
